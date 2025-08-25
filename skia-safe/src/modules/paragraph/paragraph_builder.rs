@@ -75,7 +75,87 @@ impl ParagraphBuilder {
             .unwrap()
     }
 
-    // TODO: Wrap SetWords*, SetGraphemeBreaks*, setLineBreaks*, getClientICUData, setUnicode.
+    // TODO: Wrap getClientICUData
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_words_utf8(&mut self, words: &[usize]) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setWordsUtf8(
+                self.native_mut(),
+                words.as_ptr(),
+                words.len(),
+            )
+        }
+        self
+    }
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_words_utf16(&mut self, words: &[usize]) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setWordsUtf16(
+                self.native_mut(),
+                words.as_ptr(),
+                words.len(),
+            )
+        }
+        self
+    }
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_grapheme_breaks_utf8(&mut self, graphemes: &[usize]) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setGraphemeBreaksUtf8(
+                self.native_mut(),
+                graphemes.as_ptr(),
+                graphemes.len(),
+            )
+        }
+        self
+    }
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_grapheme_breaks_utf16(&mut self, graphemes: &[usize]) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setGraphemeBreaksUtf16(
+                self.native_mut(),
+                graphemes.as_ptr(),
+                graphemes.len(),
+            )
+        }
+        self
+    }
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_line_breaks_utf8(&mut self, line_breaks: &[usize]) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setLineBreaksUtf8(
+                self.native_mut(),
+                line_breaks.as_ptr(),
+                line_breaks.len(),
+            )
+        }
+        self
+    }
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_line_breaks_utf16(&mut self, line_breaks: &[usize]) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setLineBreaksUtf16(
+                self.native_mut(),
+                line_breaks.as_ptr(),
+                line_breaks.len(),
+            )
+        }
+        self
+    }
+
+    #[cfg(all(feature = "textlayout", not(feature = "no-client-unicode")))]
+    pub fn set_unicode(&mut self, unicode: impl Into<crate::Unicode>) -> &mut Self {
+        unsafe {
+            sb::C_ParagraphBuilder_setUnicode(self.native_mut(), unicode.into().into_ptr())
+        }
+        self
+    }
 
     pub fn reset(&mut self) {
         unsafe { sb::C_ParagraphBuilder_Reset(self.native_mut()) }
